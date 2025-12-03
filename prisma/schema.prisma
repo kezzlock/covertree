@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Property {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  // location field is replaced by specific address fields
+  city        String
+  street      String
+  state       String
+  zipCode     String
+  lat         Float?
+  long        Float?
+  price       Float
+  weatherData String
+  createdAt   DateTime @default(now())
+}
+
+model WeatherCache {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  location  String   @unique
+  data      String
+  updatedAt DateTime @updatedAt
+}
